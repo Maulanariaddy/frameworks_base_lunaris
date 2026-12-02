@@ -834,6 +834,9 @@ public final class PlayIntegritySpoofService {
      * {@link #isConfigLoaded()} as well.
      */
     public boolean isSpoofBuildEnabled() {
+        if (!isTargetProcess(ActivityThread.currentProcessName())) {
+            return false;
+        }
         ensureLoaded();
         return mSpoofBuild && mConfigLoaded;
     }
